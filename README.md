@@ -1,5 +1,11 @@
 # dsh-kurocat-hook
 
+[![npm version](https://img.shields.io/npm/v/dsh-kurocat-hook)](https://www.npmjs.com/package/dsh-kurocat-hook)
+[![license](https://img.shields.io/npm/l/dsh-kurocat-hook)](./LICENSE)
+[![node](https://img.shields.io/badge/node-%E2%89%A520-4D6BFE)](https://nodejs.org)
+
+**Install:** `dsh plugin --profile web add dsh-kurocat-hook` — [中文](README.zh.md)
+
 A **DeepSeek Harness** (DSH) plugin that turns the **KuroCat desktop pet**
 into a live status display for agent work.
 

@@ -1,5 +1,11 @@
 # dsh-kurocat-hook
 
+[![npm version](https://img.shields.io/npm/v/dsh-kurocat-hook)](https://www.npmjs.com/package/dsh-kurocat-hook)
+[![license](https://img.shields.io/npm/l/dsh-kurocat-hook)](./LICENSE)
+[![node](https://img.shields.io/badge/node-%E2%89%A520-4D6BFE)](https://nodejs.org)
+
+**安装：** `dsh plugin --profile web add dsh-kurocat-hook` — [English](README.md)
+
 一个把 **KuroCat 桌宠** 变成 Agent 工作状态显示器的 **DeepSeek Harness**（DSH）插件。
 
 > **前置条件：请先安装 KuroCat。** 本插件只负责*驱动*已经运行的 KuroCat 桌宠，它**不是**桌宠本体，单独安装不会有任何显示效果。请从官方仓库 [qianyiai/KuroCat](https://github.com/qianyiai/kurocat) 安装并启动 KuroCat，并保持它运行。KuroCat 项目声明其唯一官网为 [kurocat.org](https://kurocat.org/)、唯一官方仓库为 `qianyiai/KuroCat`，其他相似域名曾出现仿冒。**KuroCat 未运行时，本插件不会做任何事。**

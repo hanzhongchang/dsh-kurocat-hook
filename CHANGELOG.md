@@ -4,7 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.3]
+
+### Added
+
+- `dsh-plugin`, `dsh-bundle`, and `deepseek-harness-plugin` keywords. Plugin
+  directories and marketplace indexes that discover the DSH ecosystem through
+  npm keyword or GitHub topic scans can now find the package.
+- npm version and license badges, a copy-paste install line at the top of both
+  READMEs, and a language link between the English and Chinese versions.
 
 ### Changed
 
