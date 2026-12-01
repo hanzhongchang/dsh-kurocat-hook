@@ -9,6 +9,8 @@
 A **DeepSeek Harness** (DSH) plugin that turns the **KuroCat desktop pet**
 into a live status display for agent work.
 
+![KuroCat showing a DeepSeek Harness status bubble while a command runs](https://raw.githubusercontent.com/hanzhongchang/dsh-kurocat-hook/main/assets/demo.jpg)
+
 > **Prerequisite: install KuroCat first.** This plugin only *drives* an existing KuroCat desktop pet — it is
 > **not** the pet itself, and on its own it shows nothing at all. Install KuroCat from the official repository
 > [qianyiai/KuroCat](https://github.com/qianyiai/kurocat), start it, and keep it running. The KuroCat project
