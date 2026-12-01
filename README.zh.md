@@ -46,23 +46,21 @@ Agent 干活时，小猫会实时显示它在做什么：
 ### 一行命令（推荐）
 
 ```bash
-dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook
+dsh plugin --profile web add dsh-kurocat-hook
 ```
 
-如果要钉死版本而不是跟默认分支：
+包已发布到 npm registry，npmmirror 会自动同步，国内通常走镜像更快。想从 Git 安装就钉一个版本：
 
 ```bash
 dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook#v1.0.2
 ```
 
-这条命令会在 profile 目录里转发给 pnpm，装完后自动启用 **KuroCat desktop pet hook** 这一行。开了 HMR 立即生效，没开就重启一次 Harness。Git 安装要求本机有 `git`，而且 DSH 会先用 `git ls-remote` 探一次仓库（5 秒超时），网络到不了 GitHub 时会在下载任何东西之前就失败。
-
-等这个包发布到 registry 之后，同一条安装就变成 `dsh plugin --profile web add dsh-kurocat-hook`；包名不变，所以从 Git 换到 npm 不需要改本仓库任何文件。
+两种写法都会在 profile 目录里转发给 pnpm，装完自动启用 **KuroCat desktop pet hook** 这一行。开了 HMR 立即生效，没开就重启一次 Harness。Git 安装另外要求本机有 `git`，而且 DSH 会先用 `git ls-remote` 探一次仓库（5 秒超时），网络到不了 GitHub 时会在下载任何东西之前就失败。
 
 ### 通过 DSH 界面
 
 1. 打开 **Plugins**。
-2. 选择 **Add plugin**，粘贴 Git 地址 `github:hanzhongchang/dsh-kurocat-hook`；想在本地改动就选本仓库目录。
+2. 选择 **Add plugin**，填包名 `dsh-kurocat-hook`；也可以粘贴 Git 地址，或者选本仓库目录在本地改动。
 3. 启用 **KuroCat desktop pet hook** 这一行。
 
 ### 通过插件管理工具
@@ -71,7 +69,7 @@ dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook#v1.0.2
 
 ```text
 install_bundle
-  target: github:hanzhongchang/dsh-kurocat-hook
+  target: dsh-kurocat-hook
 ```
 
 安装后进入当前 profile，重启后依然有效。返回 `application: applied` 表示配置变更已生效，但不等于宠物已经收到事件。

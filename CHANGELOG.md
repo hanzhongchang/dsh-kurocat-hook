@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Install instructions now lead with the registry form,
+  `dsh plugin --profile web add dsh-kurocat-hook` (1.0.2 is live on npm and
+  mirrored to npmmirror); the pinned Git install is the fallback.
+
 ## [1.0.2]
 
 ### Added

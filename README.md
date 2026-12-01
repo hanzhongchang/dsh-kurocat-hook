@@ -63,28 +63,25 @@ raised anywhere.
 ### One command (recommended)
 
 ```bash
-dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook
+dsh plugin --profile web add dsh-kurocat-hook
 ```
 
-Pin a release instead of tracking the default branch:
+The package is published on the npm registry and mirrored to npmmirror, so in mainland China this is usually the
+faster path. To install from Git instead, pin a release:
 
 ```bash
 dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook#v1.0.2
 ```
 
-The command forwards to pnpm inside the profile directory and then enables the **KuroCat desktop pet hook** row.
+Either form forwards to pnpm inside the profile directory and then enables the **KuroCat desktop pet hook** row.
 With HMR the change is live at once; without it, restart the harness. A Git install needs `git` on the machine, and
 DSH reaches the repository with `git ls-remote` (5 s deadline) before pnpm starts, so a network that cannot reach
 GitHub fails that check before anything is downloaded.
 
-Once the package is published to the registry, the same install becomes
-`dsh plugin --profile web add dsh-kurocat-hook`; the package name does not change, so moving from Git to npm needs
-no edit to this repository.
-
 ### Through the DSH UI
 
 1. Open **Plugins**.
-2. Choose **Add plugin** and paste the Git address `github:hanzhongchang/dsh-kurocat-hook` — or pick this
+2. Choose **Add plugin** and enter the package name `dsh-kurocat-hook` — or paste a Git address, or pick this
    repository's directory to work on a checkout.
 3. Enable the **KuroCat desktop pet hook** row.
 
@@ -94,7 +91,7 @@ Pass the same install spec, or the absolute path of a checkout:
 
 ```text
 install_bundle
-  target: github:hanzhongchang/dsh-kurocat-hook
+  target: dsh-kurocat-hook
 ```
 
 The bundle is installed into the active profile and survives restart. `application: applied` in the result means
