@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "KuroCat 桌宠状态联动",
+    "description": "由 DeepSeek Harness 运行时事件驱动 KuroCat 桌宠：任务进行时小猫自动敲键盘，等待你确认、出现错误、任务完成时冒泡提醒。状态在运行时拦截触发，不依赖模型主动上报。使用前需先安装并运行 KuroCat（https://github.com/qianyiai/kurocat），本插件只驱动已运行的桌宠，不是桌宠本体；未运行则不产生任何动作。",
+    "detail": "docs/DETAIL.md"
+  }
+}

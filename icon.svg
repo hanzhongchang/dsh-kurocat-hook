@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="KuroCat hook">
+  <rect width="64" height="64" rx="14" fill="#1f2430"/>
+  <path d="M16 24 L20 12 L29 20 Z" fill="#f2a452"/>
+  <path d="M48 24 L44 12 L35 20 Z" fill="#f2a452"/>
+  <path d="M15 33 C15 23 24 18 32 18 C40 18 49 23 49 33 C49 43 41 49 32 49 C23 49 15 43 15 33 Z" fill="#f2a452"/>
+  <circle cx="25" cy="32" r="3" fill="#1f2430"/>
+  <circle cx="39" cy="32" r="3" fill="#1f2430"/>
+  <path d="M28 39 Q32 43 36 39" stroke="#1f2430" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <rect x="18" y="50" width="28" height="4" rx="2" fill="#8ab4f8"/>
+  <rect x="24" y="55" width="16" height="3" rx="1.5" fill="#5f7fb8"/>
+</svg>

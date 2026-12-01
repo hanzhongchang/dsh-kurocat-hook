@@ -1,0 +1,51 @@
+{
+  "name": "dsh-kurocat-hook",
+  "version": "1.0.2",
+  "description": "DeepSeek Harness plugin that drives the KuroCat desktop pet from runtime events: the cat types while an agent works, and bubbles when it is thinking, waiting for you, erroring, or done.",
+  "license": "Apache-2.0",
+  "author": "hanzhongchang (https://github.com/hanzhongchang)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hanzhongchang/dsh-kurocat-hook.git"
+  },
+  "homepage": "https://github.com/hanzhongchang/dsh-kurocat-hook#readme",
+  "bugs": {
+    "url": "https://github.com/hanzhongchang/dsh-kurocat-hook/issues"
+  },
+  "type": "module",
+  "private": false,
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "NOTICE"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "cordis-plugin",
+    "kurocat",
+    "desktop-pet",
+    "ai-companion",
+    "agent-status"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

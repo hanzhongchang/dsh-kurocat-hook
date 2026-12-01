@@ -1,0 +1,8 @@
+# KuroCat desktop pet integration for DeepSeek Harness.
+#
+# Runtime-intercepted status hooks only: no model action is required, no script
+# is spawned per event, and a missing KuroCat never blocks the harness.
+- insert:
+    - id: kurocat-hook
+      name: 'dsh-kurocat-hook'
+      config: {}

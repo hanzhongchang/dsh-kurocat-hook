@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "KuroCat desktop pet hooks",
+    "description": "Drives the KuroCat desktop pet from DeepSeek Harness runtime events: the cat types while a task runs, and shows a bubble when the harness is waiting for your confirmation, hits an error, or finishes the task. Status is runtime-intercepted, so it never depends on the model reporting it. Requires KuroCat installed and running on port 27420 — get it from https://github.com/qianyiai/kurocat first; if it is not running, this plugin does nothing.",
+    "detail": "docs/DETAIL.md"
+  }
+}
