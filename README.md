@@ -73,11 +73,14 @@ dsh plugin --profile web add dsh-kurocat-hook
 ```
 
 The package is published on the npm registry and mirrored to npmmirror, so in mainland China this is usually the
-faster path. To install from Git instead, pin a release:
+faster path. To install from Git instead:
 
 ```bash
-dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook#v1.0.2
+dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook
 ```
+
+Append `#<tag>` — any tag from the [releases page](https://github.com/hanzhongchang/dsh-kurocat-hook/releases) — to
+pin a release instead of tracking the default branch.
 
 Either form forwards to pnpm inside the profile directory and then enables the **KuroCat desktop pet hook** row.
 With HMR the change is live at once; without it, restart the harness. A Git install needs `git` on the machine, and

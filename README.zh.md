@@ -55,11 +55,13 @@ Agent 干活时，小猫会实时显示它在做什么：
 dsh plugin --profile web add dsh-kurocat-hook
 ```
 
-包已发布到 npm registry，npmmirror 会自动同步，国内通常走镜像更快。想从 Git 安装就钉一个版本：
+包已发布到 npm registry，npmmirror 会自动同步，国内通常走镜像更快。想从 Git 安装：
 
 ```bash
-dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook#v1.0.2
+dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook
 ```
+
+在地址后面加 `#<tag>`——[releases 页](https://github.com/hanzhongchang/dsh-kurocat-hook/releases) 上任意一个 tag 都行——就能钉死某个版本，而不是跟默认分支。
 
 两种写法都会在 profile 目录里转发给 pnpm，装完自动启用 **KuroCat desktop pet hook** 这一行。开了 HMR 立即生效，没开就重启一次 Harness。Git 安装另外要求本机有 `git`，而且 DSH 会先用 `git ls-remote` 探一次仓库（5 秒超时），网络到不了 GitHub 时会在下载任何东西之前就失败。
 

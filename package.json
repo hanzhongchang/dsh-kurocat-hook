@@ -1,6 +1,6 @@
 {
   "name": "dsh-kurocat-hook",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "DeepSeek Harness plugin that drives the KuroCat desktop pet from runtime events: the cat types while an agent works, and bubbles when it is thinking, waiting for you, erroring, or done.",
   "license": "Apache-2.0",
   "author": "hanzhongchang (https://github.com/hanzhongchang)",
