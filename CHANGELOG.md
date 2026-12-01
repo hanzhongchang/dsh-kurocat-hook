@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [1.0.2]
 
+### Added
+
+- `publishConfig.registry` pins publishing to `registry.npmjs.org`, so a local
+  npmmirror registry setting cannot make `npm publish` fail.
+- Maintainer release checklist in `.github/PUBLISH.md`.
+
+### Changed
+
+- Install instructions lead with the one-command form,
+  `dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook`;
+  installing from a local directory is now the checkout/development fallback.
+
 ### Fixed
 
 - Completion could be skipped entirely after the plugin was reloaded mid-session.

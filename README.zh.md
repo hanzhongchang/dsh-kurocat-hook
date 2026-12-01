@@ -34,7 +34,7 @@ Agent 干活时，小猫会实时显示它在做什么：
 
 - **DeepSeek Harness**，支持 Cordis 插件 bundle（本包通过 `dsh.bundle.patch` 声明）。
 - **KuroCat 已安装并运行** —— 本插件只是桥接层。请从 [qianyiai/KuroCat](https://github.com/qianyiai/kurocat) 获取；它需要在本机运行并暴露状态端点 `http://127.0.0.1:27420/hook`（默认端口）。
-- Node.js **20+**（DSH 自带）。
+- Node.js **20+**（DSH 自带）；用 Git 方式安装时需要本机有 `git`。
 - 无第三方依赖，无构建步骤。
 
 ## 安装
@@ -43,23 +43,38 @@ Agent 干活时，小猫会实时显示它在做什么：
 
 本仓库**只包含 DSH 这一侧的桥接**。请先从 [qianyiai/KuroCat](https://github.com/qianyiai/kurocat) 下载并安装 KuroCat，启动后确认桌面上已经出现小猫。跳过这一步的话，下面每一步都会显示“成功”，但你不会看到任何效果，也不会报任何错。
 
+### 一行命令（推荐）
+
+```bash
+dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook
+```
+
+如果要钉死版本而不是跟默认分支：
+
+```bash
+dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook#v1.0.2
+```
+
+这条命令会在 profile 目录里转发给 pnpm，装完后自动启用 **KuroCat desktop pet hook** 这一行。开了 HMR 立即生效，没开就重启一次 Harness。Git 安装要求本机有 `git`，而且 DSH 会先用 `git ls-remote` 探一次仓库（5 秒超时），网络到不了 GitHub 时会在下载任何东西之前就失败。
+
+等这个包发布到 registry 之后，同一条安装就变成 `dsh plugin --profile web add dsh-kurocat-hook`；包名不变，所以从 Git 换到 npm 不需要改本仓库任何文件。
+
 ### 通过 DSH 界面
 
 1. 打开 **Plugins**。
-2. 选择 **Add plugin** → 本地目录。
-3. 选中本仓库目录。
-4. 启用 **KuroCat desktop pet hook** 这一行。
+2. 选择 **Add plugin**，粘贴 Git 地址 `github:hanzhongchang/dsh-kurocat-hook`；想在本地改动就选本仓库目录。
+3. 启用 **KuroCat desktop pet hook** 这一行。
 
 ### 通过插件管理工具
 
-把 `install_bundle` 的 target 指向本目录的绝对路径：
+用同一个安装 spec，或者本仓库的绝对路径：
 
 ```text
 install_bundle
-  target: /absolute/path/to/dsh-kurocat-hook
+  target: github:hanzhongchang/dsh-kurocat-hook
 ```
 
-安装后链接到当前 profile，重启后依然有效。返回 `application: applied` 表示配置变更已生效，但不等于宠物已经收到事件。
+安装后进入当前 profile，重启后依然有效。返回 `application: applied` 表示配置变更已生效，但不等于宠物已经收到事件。
 
 ## 验证
 

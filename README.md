@@ -48,7 +48,7 @@ This plugin subscribes to DSH's own interception seams and POSTs over HTTP from 
 - **KuroCat installed and running** — this plugin is only the bridge. Get KuroCat from
   [qianyiai/KuroCat](https://github.com/qianyiai/kurocat); it must be running and expose its hook endpoint on
   `http://127.0.0.1:27420/hook` (its default).
-- Node.js **20+** (DSH already provides one).
+- Node.js **20+** (DSH already provides one) and `git` for the Git install form.
 - No dependencies and no build step.
 
 ## Install
@@ -60,24 +60,45 @@ This repository contains **only the DSH-side bridge**. Download and install Kuro
 If you skip this step, every step below still "succeeds" — there is simply nothing to display, and no error is
 raised anywhere.
 
+### One command (recommended)
+
+```bash
+dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook
+```
+
+Pin a release instead of tracking the default branch:
+
+```bash
+dsh plugin --profile web add github:hanzhongchang/dsh-kurocat-hook#v1.0.2
+```
+
+The command forwards to pnpm inside the profile directory and then enables the **KuroCat desktop pet hook** row.
+With HMR the change is live at once; without it, restart the harness. A Git install needs `git` on the machine, and
+DSH reaches the repository with `git ls-remote` (5 s deadline) before pnpm starts, so a network that cannot reach
+GitHub fails that check before anything is downloaded.
+
+Once the package is published to the registry, the same install becomes
+`dsh plugin --profile web add dsh-kurocat-hook`; the package name does not change, so moving from Git to npm needs
+no edit to this repository.
+
 ### Through the DSH UI
 
 1. Open **Plugins**.
-2. Choose **Add plugin** → a local directory.
-3. Select this repository's directory.
-4. Enable the **KuroCat desktop pet hook** row.
+2. Choose **Add plugin** and paste the Git address `github:hanzhongchang/dsh-kurocat-hook` — or pick this
+   repository's directory to work on a checkout.
+3. Enable the **KuroCat desktop pet hook** row.
 
 ### Through the plugin manager tool
 
-Point `install_bundle` at the absolute path of this directory:
+Pass the same install spec, or the absolute path of a checkout:
 
 ```text
 install_bundle
-  target: /absolute/path/to/dsh-kurocat-hook
+  target: github:hanzhongchang/dsh-kurocat-hook
 ```
 
-The bundle is installed into the active profile, links the directory, and survives restart. `application: applied`
-in the result means the configuration change is live; it does not by itself prove the pet received events.
+The bundle is installed into the active profile and survives restart. `application: applied` in the result means
+the configuration change is live; it does not by itself prove the pet received events.
 
 ## Verify
 
